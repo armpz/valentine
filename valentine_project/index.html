@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #4B0082, #CC5500);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Fredoka', sans-serif;
+            margin: 0;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            text-align: center;
+            max-width: 550px;
+            width: 90%;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { color: #4B0082; font-size: 2.5rem; margin-bottom: 1.5rem; }
+        p { font-size: 1.2rem; line-height: 1.6; }
+
+        img {
+            display: block;
+            margin: 20px auto;
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+            min-height: 100px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Fredoka', sans-serif;
+            transition: 0.3s;
+        }
+
+        #yesBtn { background-color: #CC5500; color: white; box-shadow: 0 4px 15px rgba(204, 85, 0, 0.3); }
+        #noBtn { background-color: #f1f1f1; color: #777; transition: none; } /* No transition so it jumps instantly */
+
+        .hidden { display: none !important; }
+
+        .gift-container { display: grid; gap: 15px; margin-top: 20px; }
+        
+        .gift-box {
+            background: #fff;
+            padding: 20px;
+            font-size: 1.3rem;
+            border-radius: 15px;
+            border: 3px dashed #CC5500;
+            color: #4B0082;
+            cursor: pointer;
+        }
+
+        .gift-box:hover { background: #fff5ee; transform: scale(1.02); }
+
+        .back-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            background: #4B0082;
+            color: white;
+        }
+
+        /* Pick Again Button Style */
+        .reset-btn {
+            margin-top: 30px;
+            background: none;
+            border: 2px solid #4B0082;
+            color: #4B0082;
+            padding: 8px 15px;
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+        .reset-btn:hover { opacity: 1; background: #4B0082; color: white; }
+
+        .letter {
+            text-align: left;
+            background: #fff9f5;
+            padding: 20px;
+            border-left: 5px solid #CC5500;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="questionPage" class="card">
+        <h1>Anna Maria, will you be my Valentine? 👽🧡🥸</h1>
+        <div class="btn-container">
+            <button id="yesBtn" onclick="showPage('giftSelection')">YES!!</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">...no...</button>
+        </div>
+    </div>
+
+    <div id="giftSelection" class="card hidden">
+        <h1>No way, No way! Now a few gifts!💘🙏</h1>
+        <p>Pick a gift to reveal:</p>
+        <div class="gift-container">
+            <div class="gift-box" onclick="showPage('gift1')">Gift 1:🐈</div>
+            <div class="gift-box" onclick="showPage('gift2')">Gift 2: 💐</div>
+            <div class="gift-box" onclick="showPage('gift3')">Gift 3: 📜</div>
+        </div>
+        <button class="reset-btn" onclick="resetAll()">Pick again? ↩️</button>
+    </div>
+
+    <div id="gift1" class="card hidden">
+        <h1>GIFT 1.:My Reaction to you saying yes</h1>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueGZueGZueGZueGZueGZueGZueGZueGZueGZueGZueGZueGZueCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/GeimqsH0TLDt4tScGw/giphy.gif" alt="Dancing Cat">
+        <button class="back-btn" onclick="showPage('giftSelection')">Back to Gifts</button>
+    </div>
+
+    <div id="gift2" class="card hidden">
+        <h1>For you... 💘</h1>
+        <img src="flowers.png" alt="Flowers for Anna">
+        <p>Some nice flowers just for my valentine💘</p>
+        <button class="back-btn" onclick="showPage('giftSelection')">Back to Gifts</button>
+    </div>
+
+    <div id="gift3" class="card hidden">
+        <h1>To Anna Maria,🧡</h1>
+        <div class="letter">
+            <p>Hi Anna, thank you for saying yes to me. I love you so much and I'm so excited for Valentine's Day.</p>
+            <p>This is a lil message for now, but I have a nice letter coming for you on the 14th.</p>
+            <p>I'm so glad I have someone like you to share this special day with and hope you enjoy gift 3!!!!!</p>
+            <p>Also, you  may or may not have a virus from opening this link... 👽</p>
+            <p>Love, Adan 🥸</p>
+        </div>
+        <button class="back-btn" onclick="showPage('giftSelection')">Back to Gifts</button>
+    </div>
+
+    <script>
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            noBtn.style.zIndex = '1000';
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.card').forEach(card => card.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+
+        function resetAll() {
+            // Reset the "no" button position
+            const noBtn = document.getElementById('noBtn');
+            noBtn.style.position = 'static';
+            // Show first page
+            showPage('questionPage');
+        }
+    </script>
+</body>
+</html>
